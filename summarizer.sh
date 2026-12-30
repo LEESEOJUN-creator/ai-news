@@ -14,18 +14,22 @@ fetch() {
 
 fetch engine.tar.gz b706b790b13ab9320bcfe9e1c6ea9c7d0bd67b9f29d6859cb7fa708b3fa6438d \
   https://github.com/ggml-org/llama.cpp/releases/download/b13810/llama-b13810-bin-ubuntu-x64.tar.gz
-fetch model.gguf 3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597 \
-  https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+fetch model.gguf 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8 \
+  https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
 
 mkdir -p ../engine
 tar -xzf engine.tar.gz -C ../engine
 server=$(find ../engine -name llama-server -type f -print -quit)
 export LD_LIBRARY_PATH="$(dirname "$server")"
-"$server" -m model.gguf --host 127.0.0.1 --port 8081 -c 4096 -np 1 -t 4 -ngl 0 \
+"$server" -m model.gguf --alias qwen3.5-9b --host 127.0.0.1 --port 8081 \
+  -c 6144 -np 1 -t 4 -ngl 0 --jinja \
   > ../llama.log 2>&1 &
 pid=$!
-for i in {1..90}; do
-  if curl -fs --max-time 2 http://127.0.0.1:8081/health >/dev/null; then exit 0; fi
+for i in {1..180}; do
+  if curl -fs --max-time 2 http://127.0.0.1:8081/health >/dev/null; then
+    echo "Qwen3.5-9B Q4_K_M ready (verified GGUF)"
+    exit 0
+  fi
   if ! kill -0 "$pid" 2>/dev/null; then break; fi
   sleep 1
 done
