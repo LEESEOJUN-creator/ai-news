@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
+from toolbox import PROJECTS, RELEASE_FEEDS
+
 KST = ZoneInfo("Asia/Seoul")
 NOW = datetime.now(KST)
 FEEDS = {
@@ -23,11 +25,12 @@ FEEDS = {
     "NVIDIA Developer": "https://developer.nvidia.com/blog/feed/",
     "Hugging Face": "https://huggingface.co/blog/feed.xml",
     "GitHub AI": "https://github.blog/ai-and-ml/feed/",
-    "vLLM": "https://github.com/vllm-project/vllm/releases.atom",
-    "Transformers": "https://github.com/huggingface/transformers/releases.atom",
+    "vLLM": RELEASE_FEEDS["vLLM"],
+    "Transformers": RELEASE_FEEDS["Transformers"],
     "AI타임스": "https://www.aitimes.com/rss/allArticle.xml",
     "arXiv": "https://rss.arxiv.org/rss/cs.AI",
 }
+ALL_FEEDS = {**FEEDS, **RELEASE_FEEDS}
 
 
 def clean(s):
@@ -71,7 +74,7 @@ def entries(source, data):
 def collect(source):
     stories = []
     try:
-        req = Request(FEEDS[source], headers={"User-Agent": "Mozilla/5.0 (compatible; AI-News/1.0)"})
+        req = Request(ALL_FEEDS[source], headers={"User-Agent": "Mozilla/5.0 (compatible; AI-News/1.0)"})
         with urlopen(req, timeout=20) as response:
             data = response.read(12_000_000)
         count = 0
@@ -88,7 +91,7 @@ def collect(source):
             except (ValueError, TypeError, OverflowError):
                 continue
             count += 1
-            if timedelta() <= NOW - when < timedelta(hours=48):
+            if timedelta() <= NOW - when < timedelta(days=7):
                 if source == "arXiv":
                     body = body.split("Abstract:", 1)[-1].strip()
                 stories.append((when, title[:240], link, body[:1600], source))
@@ -167,14 +170,48 @@ def summarize(title, body, retry=False):
         return title, "", False
 
 
+def toolbox(feeds, reports, selected):
+    seen = "\n".join(reports + [selected])
+    healthy = sum(feeds[name] is not None for name in RELEASE_FEEDS)
+    lines = ["## 오늘 써볼 도구와 기술", "",
+             f"공식 GitHub 릴리스 {healthy}/{len(RELEASE_FEEDS)}곳 확인 · 최근 7일 이내 업데이트와 활용 팁을 구분했습니다.", ""]
+    for category, projects in PROJECTS.items():
+        choices = []
+        for name, repo, purpose, exercise in projects:
+            url = f"https://github.com/{repo}"
+            last = next((i for i, doc in enumerate(reports) if f"(<{url}>)" in doc), len(reports))
+            releases = sorted(feeds[name] or [], reverse=True)
+            # Do not announce an older tag just because the newest one was covered.
+            latest = next((row for row in releases if row[2].startswith(url + "/releases/tag/")
+                           and not re.search(r"(?i)(?:alpha|beta|preview|nightly|[-.]rc\d*)", row[2])), None)
+            if latest and f"(<{latest[2]}>)" in seen:
+                latest = None
+            score = (last >= 3, latest is not None, last, latest[0] if latest else NOW)
+            choices.append((score, name, url, purpose, exercise, latest))
+        _, name, url, purpose, exercise, latest = max(choices, key=lambda x: x[0])
+        suffix = "" if latest else " · 활용 팁"
+        lines += [f"### {category} · [{name}](<{url}>){suffix}", "", purpose, "", f"**활용 예시**  {exercise}", ""]
+        if latest:
+            when, title, link, body, _ = latest
+            lines += [f"**최근 릴리스**  [{markdown(title)}](<{link}>) · {when:%m월 %d일}", ""]
+            if body:
+                _, brief, ok = summarize(f"{name} {title}", body)
+                if ok and brief:
+                    lines += [markdown(brief), ""]
+    return "\n".join(lines)
+
+
 def main():
     report = Path(os.environ["REPORT"])
     day = report.stem
     previous = sorted(Path(".").glob("20??/??/20??-??-??.md"), reverse=True)
-    history = "\n".join(p.read_text() for p in previous[:14])
+    reports = [p.read_text() for p in previous[:14]]
+    history = "\n".join(reports)
     with ThreadPoolExecutor(max_workers=6) as pool:
-        groups = list(pool.map(collect, FEEDS))
-    healthy = sum(g is not None for g in groups)
+        feeds = dict(zip(ALL_FEEDS, pool.map(collect, ALL_FEEDS)))
+    groups = [[item for item in feeds[name] or [] if NOW - item[0] < timedelta(hours=48)]
+              for name in FEEDS]
+    healthy = sum(feeds[name] is not None for name in FEEDS)
     if healthy < 3:
         raise RuntimeError("Too few sources available")
     picks = select(groups, history)
@@ -191,7 +228,8 @@ def main():
                   f"**{label}** · {when:%m월 %d일}", ""]
         if brief:
             lines += [markdown(brief), ""]
-    lines += ["> 제목과 요약은 공개 피드의 내용을 바탕으로 자동 작성합니다. 세부 내용은 제목을 눌러 원문에서 확인하세요.", ""]
+    lines += [toolbox(feeds, reports, "\n".join(lines)),
+              "> 뉴스와 릴리스 요약은 공개 피드를 바탕으로 자동 작성합니다. 활용 예시는 직접 시도해 볼 과제입니다.", ""]
     digest = "\n".join(lines)
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(digest)
@@ -211,6 +249,8 @@ def main():
 - 매일 한국시간 오전 8시에 GitHub Actions가 실행됩니다. 보고서가 없으면 8시 37분에 한 번 더 시도합니다.
 - 최근 48시간의 소식 중 지난 14회에 소개한 주소와 당일 중복 제목을 제외하고 최대 6건을 고릅니다.
 - 최신 소식과 모델·추론·에이전트 등 개발 관련 주제를 우선합니다. 새 논문이 있으면 한 자리를 배정합니다.
+- 별도로 [12개 프로젝트](toolbox.py)의 공식 GitHub 릴리스를 읽고 개발 도구, 플러그인·MCP, 구현 기술을 하나씩 소개합니다. MCP는 AI가 브라우저 같은 외부 도구를 사용할 수 있도록 연결하는 규격입니다.
+- 최근 3회에 소개하지 않은 프로젝트와 최근 7일간의 새 릴리스를 우선합니다. 새 소식이 없으면 미리 작성한 활용 팁을 순환합니다.
 - GitHub 실행 환경에서 [llama.cpp](https://github.com/ggml-org/llama.cpp)와 [Qwen3 4B Instruct](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF)로 요약합니다. 별도 유료 API 키는 사용하지 않습니다.
 - 설명이 부족하면 제목만 싣고, 요약에 실패하면 원제를 표시합니다. 확인한 출처가 3곳 미만이면 발행을 보류합니다.
 - 수동 실행은 **Actions → Daily AI news → Run workflow**에서 가능합니다. 이미 발행한 날짜는 건너뜁니다.
