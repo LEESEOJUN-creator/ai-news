@@ -1,0 +1,53 @@
+name: Daily AI news
+on:
+  schedule:
+    - cron: '0 23 * * *'  # 08:00 KST
+    - cron: '37 23 * * *' # Retry only if today's report is missing
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check today's report
+        id: day
+        run: |
+          file=$(TZ=Asia/Seoul date +%Y/%m/%F.md)
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+          if [[ ! -s "$file" ]]; then echo "due=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.day.outputs.due == 'yes'
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/assets
+          key: news-linux-x64-${{ hashFiles('summarizer.sh') }}
+      - name: Collect and summarize
+        if: steps.day.outputs.due == 'yes'
+        env:
+          REPORT: ${{ steps.day.outputs.file }}
+        run: |
+          bash summarizer.sh || echo "::warning::Summarizer unavailable"
+          python3 news.py
+      - name: Publish today's report
+        if: steps.day.outputs.due == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ steps.day.outputs.file }}
+        run: |
+          test -s "$REPORT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md "$REPORT"
+          git commit -m "AI 뉴스 · $(basename "$REPORT" .md)"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
