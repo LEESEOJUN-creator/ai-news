@@ -10,33 +10,35 @@
 
 **AI타임스** · 12월 30일
 
-래블업은 프롬 스크래치 방식으로 개발한 디퓨전 언어 모델 '미르'를 공개하였으며, 이 모델은 약 119억 매개변수를 기반으로 엔비디아 B200 64장 환경에서 2880억 토큰을 사전 학습했고, 이미지 생성 AI의 확산 원리를 적용하여 복수 토큰을 동시에 생성하고 정제함으로써 속도를 향상시켰다.
+래블업이 공개한 119억 매개변수 언어 모델은 여러 토큰을 동시에 생성한 뒤 반복해서 다듬는 방식으로 작동한다.
 
-### 2. [Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong](<https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/>)
+### 2. [닐스 프로보스가 말하는 AI 에이전트의 위험과 보안 설계](<https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/>)
 
-**GitHub AI · 원제** · 12월 30일
+**GitHub AI** · 12월 30일
+
+닐스 프로보스가 암호 해시 함수 bcrypt와 공격자를 유인하는 허니팟, AI 에이전트의 실패 가능성을 다룬다.
 
 ### 3. [아스테로모프, 맥락 기반 AI 문헌 검색 모델 '아스테로랭크' 개발](<https://www.aitimes.com/news/articleView.html?idxno=218977>)
 
 **AI타임스** · 12월 29일
 
-아스테로모프는 연구 맥락에 맞춰 문헌 검색 결과를 재정렬하는 AI 모델 '아스테로랭크'를 개발했으며, 검색어 외에 조사 목적과 실험 환경 등의 맥락 정보를 입력받아 관련성 판단하는 '맥락 기반 리랭킹' 방식을 적용
+아스테로랭크는 검색어에 조사 목적과 실험 환경을 더해 연구 맥락에 맞는 문헌을 상단에 배치한다.
 
-### 4. [2026년 가장 큰 발표 60개를 담은 월별 타임라인](<https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/>)
-
-**Google AI** · 12월 30일
-
-2026년 Google AI의 주요 릴리스를 포함한 월별 일정을 소개하며, Gemini 4, Gemini Omni, Pixel 11 등 주요 제품을 다룬다.
-
-### 5. [12월 2026년 최신 AI 뉴스](<https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/>)
+### 4. [구글, 2026년 주요 발표 60건을 월별로 정리](<https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/>)
 
 **Google AI** · 12월 30일
 
-### 6. [스피치 및 언어 파이프라인을 CPU에서 실행하는 실용 가이드](<https://arxiv.org/abs/2612.41603>)
+구글이 올해 공개한 AI 모델과 기기 등 주요 제품의 발표 일정을 한곳에 모았다.
+
+### 5. [구글의 2026년 12월 AI 업데이트 모음](<https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/>)
+
+**Google AI** · 12월 30일
+
+### 6. [CPU에서 음성 인식과 언어 모델을 함께 실행하는 방법](<https://arxiv.org/abs/2612.41603>)
 
 **arXiv · 공개 논문** · 12월 29일
 
-모바일 및 임베디드 CPU가 실시간으로 음성 활동 탐지, 음성 인식, 말하는 사람 인증, 그리고 소형 언어 모델을 처리할 수 있게 되었으며, 이 가이드는 CPU만으로 인ference를 가능하게 하는 실용 기술들을 정리하고 있다: 실제 음성에만 실행되는 캐스케이드 탐지, 완전한 노이즈 제거 대신 조건부로 조건을 적용한 오디오 정제, 정확도를 넘어서 CPU 실시간 요인과 RAM을 기준으로 모델 선택, 실제 칩에 맞춘 양자화 및 스레드 수 조정, 그리고 식별 결정을 저비용의 특화된 분류기로 처리하는 방법 등
+연구진은 음성이 감지될 때만 인식 모델을 실행하고, 실제 기기의 처리 시간과 메모리 사용량을 기준으로 모델을 고르는 방법을 소개한다.
 
 > 제목과 요약은 공개 피드의 내용을 바탕으로 자동 작성합니다. 세부 내용은 제목을 눌러 원문에서 확인하세요.
 
