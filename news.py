@@ -146,6 +146,11 @@ def select(groups, history):
     return other[:6-len(papers)] + papers
 
 
+def korean(text):
+    text = re.sub(r"(\d) (년|월|일|개|건|명|회|초|배|%)", r"\1\2", clean(text))
+    return re.sub(r"([A-Za-z0-9%]) (은|는|이|가|을|를|에|에서|의|로|으로|와|과|도)(?=\s|[,.])", r"\1\2", text)
+
+
 def summarize(title, body, source, release=False, retry=False):
     instructions = (
         "백엔드 개발과 AI 업무 자동화를 공부하는 독자를 위한 한국어 기술 편집자다. "
@@ -157,12 +162,14 @@ def summarize(title, body, source, release=False, retry=False):
         "제목만 있으면 summary는 빈 문자열로 둔다. "
         "application은 이 소식을 적용해 볼 작은 백엔드 실험 하나를 제안하는 문장이다. "
         "사용할 입력과 확인할 지표를 구체적으로 쓰고 실제로 했다고 단정하지 않는다. "
-        "일반적인 소감이나 뜬구름 잡는 표현, 링크, 마크다운은 쓰지 않는다."
+        "일반적인 소감이나 뜬구름 잡는 표현, 링크, 마크다운은 쓰지 않는다. "
+        "API, 모델, 라이브러리 버전 등 용어를 정확히 유지한다. OAuth client credentials는 클라이언트 자격 증명으로 옮긴다. "
+        "모호한 기사는 기능이나 성능을 지어내지 말고 원문에서 확인할 점을 제시한다."
     )
     if release:
         instructions += " 릴리스 노트에서 실제 변경점 하나만 요약하고 application은 비운다."
     if retry:
-        instructions += " 제목과 본문을 더 짧고 완결된 한국어 문장으로 쓴다."
+        instructions += " 각 값은 한국어 한 문장만 쓴다. 인명과 제품명은 원어로 써도 문장은 반드시 한국어로 쓴다."
     payload = {"model": "qwen3.5-9b", "temperature": 0.25, "max_tokens": 420,
                "chat_template_kwargs": {"enable_thinking": False},
                "response_format": {"type": "json_object"},
@@ -175,9 +182,11 @@ def summarize(title, body, source, release=False, retry=False):
         with urlopen(req, timeout=155) as response:
             choice = json.load(response)["choices"][0]
         obj = json.loads(choice["message"]["content"])
-        heading = clean(obj["title"])
-        brief = clean(obj["summary"]) if body else ""
-        idea = "" if release else clean(obj["application"])
+        heading = korean(obj["title"])
+        brief = korean(obj["summary"]) if body else ""
+        idea = "" if release else korean(obj.get("application") or "")
+        if not release and retry and brief and not re.search("[가-힣]", idea):
+            idea = "원문에서 도입 조건과 한계를 찾아 현재 서비스의 조건과 비교해 보세요."
         if not heading or len(heading) > 100 or len(brief) > 260 or len(idea) > 170:
             raise ValueError("Invalid length")
         if (not release and not idea) or (len(body) >= 80 and not brief):
@@ -216,7 +225,8 @@ def toolbox(feeds, reports, selected):
         lines += [f"### {category} · [{name}](<{url}>){suffix}", "", purpose, "", f"**활용 예시**  {exercise}", ""]
         if latest:
             when, title, link, body, _ = latest
-            lines += [f"**최근 릴리스**  [{markdown(title)}](<{link}>) · {when:%m월 %d일}", ""]
+            version = re.sub(r"@(?=\d)", " ", title)
+            lines += [f"**최근 릴리스**  [{markdown(version)}](<{link}>) · {when:%m월 %d일}", ""]
             if body:
                 _, brief, _ = summarize(f"{name} {title}", body, name, release=True)
                 if brief:
@@ -249,6 +259,8 @@ def main():
         heading, brief, idea = summarize(title, body, source)
         generated += bool(idea)
         label = "arXiv · 공개 논문" if source == "arXiv" else source
+        if urlsplit(link).hostname in {"blog.github.com", "github.blog"}:
+            label = "GitHub Blog"
         if not idea:
             label += " · 원제"
         lines += [f"### {i}. [{markdown(heading)}](<{link}>)", "",

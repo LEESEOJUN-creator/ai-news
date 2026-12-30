@@ -8,53 +8,57 @@
 
 ## 오늘의 AI 뉴스
 
-### 1. [인간과 브라우저 없이 작동하는 코딩 에이전트의 안전한 모델 접근법](<https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/>)
+### 1. [AWS, 무인 코딩 에이전트에 개별 인증을 적용하는 방법 공개](<https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/>)
 
 **AWS ML** · 12월 30일
 
-코딩 에이전트가 인간이나 브라우저 없이 무인 상태로 실행될 때 발생할 수 있는 인증 문제를 해결하기 위해, 각 에이전트에게 일시적이고 취소 가능한 머신 아이덴티티를 부여하고 OAuth 2.0 클라이언트 인증서 방식을 통해 Amazon Bedrock AgentCore 게이트웨이를 경유하여 모델에 접근하도록 했다.
+AWS는 에이전트마다 OAuth 2.0 클라이언트 자격 증명을 부여하고, 짧은 시간만 유효한 토큰으로 모델에 접근하는 구조를 소개했다. 특정 에이전트의 신규 토큰 발급을 막아도 이미 발급된 토큰은 만료 전까지 유효할 수 있다.
 
-**실무 적용 아이디어**  OAuth 2.0 클라이언트 인증서 방식을 사용하여 에이전트가 AWS 리소스에 접근하는 시나리오를 설계하고, 각 에이전트마다 생성된 임시 자격 증명이 유효 기간이 지나거나 명시적으로 취소되었을 때 접근이 차단되는지 확인한다.
+**실무 적용 아이디어**  테스트 환경에서 토큰 발급을 중단한 후 신규 발급과 기존 토큰 사용이 각각 언제 차단되는지 기록한다.
 
-### 2. [아스테로모프, 맥락 기반 AI 논문 검색 모델 아스테로랭크 개발](<https://www.aitimes.com/news/articleView.html?idxno=218977>)
+### 2. [아스테로모프, 연구 맥락에 따라 논문 순위를 바꾸는 아스테로랭크 개발](<https://www.aitimes.com/news/articleView.html?idxno=218977>)
 
 **AI타임스** · 12월 29일
 
-아스테로모프는 AI 연구 에이전트가 조사 대상과 실험 환경 등을 자연어로 전달할 때, 이를 맥락 정보로 활용하여 후보 문헌의 관련성을 판단하고 연구 목적에 맞는 선행 연구를 우선 선별하는 '아스테로랭크' 모델을 개발했다.
+아스테로랭크는 검색어에 연구 목적과 실험 조건을 더해 후보 논문의 순서를 다시 매긴다. 같은 검색어라도 조사 의도에 따라 다른 문헌을 먼저 보여주는 방식이다.
 
-**실무 적용 아이디어**  백엔드 실험에서 연구자 입력 텍스트를 컨텍스트로 사용하고, 후보 논문 목록의 순위를 재조정하여 관련성 점수를 출력한다.
+**실무 적용 아이디어**  같은 질문 10개에 연구 목적을 넣은 경우와 뺀 경우를 비교한다. 상위 3개 결과에 정답 문서가 포함된 횟수를 기록한다.
 
-### 3. [Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong](<https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/>)
+### 3. [GitHub 인터뷰 · AI 에이전트를 설계할 때 무엇이 잘못될 수 있을까?](<https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/>)
 
-**GitHub Engineering · 원제** · 12월 30일
+**GitHub Blog** · 12월 30일
 
-### 4. [구글 AI, 2026 년 주요 60 개 발표로 Gemini 4 와 Pixel 11 등 혁신 추진](<https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/>)
+bcrypt 공동 개발자 닐스 프로보스가 AI 에이전트의 안전과 시스템이 예상과 다르게 작동할 가능성을 미리 생각하는 습관에 관해 이야기했다.
+
+**실무 적용 아이디어**  문서 요약 에이전트의 도구 목록에서 읽기와 쓰기 권한을 구분한다. 읽기 전용 계정으로 실행해도 완료되는 작업의 비율을 확인한다.
+
+### 4. [구글이 돌아본 2026년 주요 발표 60건](<https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/>)
 
 **Google AI** · 12월 30일
 
-구글 AI 는 2026 년 한 달 단위의 타임라인을 통해 Gemini 4, Gemini Omni, Pixel 11 등 주요 제품과 서비스를 공개하며 기술적 진전을 보여주었다.
+구글이 Gemma 4 공개 모델과 기업용 에이전트 개발 도구 등 올해 발표한 제품과 기술을 월별로 정리했다. AI 인프라 분야에서는 학습용 TPU 8t와 추론용 TPU 8i를 구분해 소개했다.
 
-**실무 적용 아이디어**  Gemini 4 의 새로운 기능 목록을 가상의 입력 데이터로 받아 API 응답 속도와 정확도를 비교하는 백엔드 성능 테스트를 설계한다.
+**실무 적용 아이디어**  모델을 직접 운영하는 방식과 외부 API를 사용하는 방식으로 같은 요약 과제를 설계한다. 월간 요청량에 따른 예상 비용과 원문이 전송되는 위치를 비교한다.
 
-### 5. [깃허브 DNS 재설계로 내구성 강화](<https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/>)
+### 5. [GitHub가 내부 DNS 장애의 원인을 찾기 쉽게 만든 방법](<https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/>)
 
-**GitHub AI** · 12월 29일
+**GitHub Blog** · 12월 29일
 
-깃허브는 내부 DNS 조회 실패 시 원인을 파악하기 어려웠던 문제를 해결하기 위해 더 단순하고 견고한 스택을 구축했다.
+GitHub는 도메인을 IP 주소로 바꾸는 DNS 조회가 실패할 때 여러 구성 요소에서 비슷한 증상이 나타나 원인 파악이 어려웠다고 설명했다. 이를 개선하기 위해 DNS 처리 구조를 단순화했다.
 
-**실무 적용 아이디어**  내부 DNS 조회가 실패했을 때 로깅 정보를 수집해 원인 분석을 자동화하는 백엔드 실험을 진행해 볼 수 있다.
+**실무 적용 아이디어**  로컬 테스트에서 이름 조회 실패와 모델 API 응답 지연을 각각 재현한다. 요청 기록만으로 두 원인을 구분할 수 있는지 확인한다.
 
-### 6. [AWS 지원 데이터 기반 LLM 라우팅 성능 개선](<https://arxiv.org/abs/2612.45484>)
+### 6. [1,200개 넘는 에이전트 중 하나를 고르는 3단계 라우팅](<https://arxiv.org/abs/2612.45484>)
 
 **arXiv · 공개 논문** · 12월 30일
 
-AWS 지원 팀은 1,200 개 이상의 하위 에이전트를 가진 실제 기업 트래픽 데이터를 활용해 훈련 없이 세 단계를 거친 라우팅 방식을 적용했다. 이 방식은 의미 검색과 크로스 인코더 리랭커를 결합해 작은 Haiku 4.5 모델의 성능을 큰 Opus 4.8 모델 수준으로 높였으며, 비용은 Opus 모델의 10% 에 그쳤다.
+연구진은 AWS 지원 업무 데이터에서 의미 검색으로 후보를 추리고, 관련성 순으로 다시 정렬한 뒤 LLM이 최종 선택하도록 했다. 이 실험에서 Haiku 4.5의 선택 성능은 Opus 4.8과 비슷했고 모델 비용은 약 10%였다고 보고했다.
 
-**실무 적용 아이디어**  백엔드에서 100 개 이상의 도구를 가진 시스템을 구축할 때, 모든 도구를 프롬프트에 나열하지 말고 의미 검색과 리랭킹을 거쳐 특정 도구만 선택하는 라우팅 로직을 구현한 뒤, 평균 응답 시간과 도구 호출 정확도를 측정한다.
+**실무 적용 아이디어**  가상 도구 20개와 질문 30개로 시작한다. 모든 도구를 모델에 전달할 때와 후보 3개만 전달할 때의 선택 정확도, 입력 토큰 수, 응답 시간을 비교한다.
 
 ## 오늘의 실무 스킬 · 자동화 작업의 중복 실행 막기
 
-뉴스 1번과 연결한 실습 · [참고 프로젝트](https://github.com/testcontainers/testcontainers-java)
+무인 에이전트가 같은 요청을 재시도하는 상황을 가정한 실습 · [참고 프로젝트](https://github.com/testcontainers/testcontainers-java)
 
 1. **실습**  가상 신청서에 요청 ID를 붙이고 같은 ID로 등록 API를 두 번 동시에 호출한다. DB에 고유 제약을 걸기 전후를 비교한다.
 2. **포트폴리오에 남길 것**  요청 수와 실제 저장 건수, 중복 요청의 응답 코드를 표로 남긴다.
@@ -78,9 +82,9 @@ DB 트랜잭션의 범위와 외부 호출의 경계를 나눠 설명하고, 발
 
 **활용 예시**  새 RSS 글이 올라오면 주소로 중복을 걸러 제목과 링크만 시트에 쌓아 보세요.
 
-**최근 릴리스**  [n8n＠1.123.113](<https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113>) · 12월 29일
+**최근 릴리스**  [n8n 1.123.113](<https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113>) · 12월 29일
 
-n8n 팀은 axios, undici, vue-i18n, vite 등 주요 의존성 라이브러리를 1.x 버전으로 업그레이드하여 버그를 수정했다.
+n8n 1.x에서 axios, undici, vue-i18n 등 의존 라이브러리를 업데이트했다.
 
 ### 플러그인·MCP · [GitHub MCP Server](<https://github.com/github/github-mcp-server>) · 활용 팁
 
@@ -96,9 +100,9 @@ GGUF 형식의 모델을 CPU나 GPU에서 실행하는 추론 엔진이다.
 
 **최근 릴리스**  [b13810](<https://github.com/ggml-org/llama.cpp/releases/tag/b13810>) · 12월 30일
 
-llama.cpp 프로젝트는 모바일넷 V5 모델의 연산 속도를 높이기 위해 직접 심층 합성 (depthwise convolution) 방식을 사용하도록 업데이트했다.
+MobileNetV5에서 채널별 합성곱(depthwise convolution)을 직접 계산하도록 구현을 변경했다.
 
-> 뉴스와 릴리스는 공개 피드에 기반한 AI 요약입니다. 적용 아이디어와 실습은 제안이며, 실제 결과는 직접 측정해 기록하세요.
+> Qwen3.5 9B의 초안을 원문과 대조해 보완했습니다. 적용 아이디어와 실습은 제안이며, 실제 결과는 직접 측정해 기록하세요.
 
 ## 최근 발행일
 
