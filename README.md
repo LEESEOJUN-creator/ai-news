@@ -1,64 +1,64 @@
 # 매일 읽는 AI 뉴스 · 백엔드 & AX
 
-[자동 발행 기록](https://github.com/LEESEOJUN-creator/ai-news/actions/workflows/daily-news.yml) · [최신 보고서](2026/12/2026-12-30.md)
+[자동 발행 기록](https://github.com/LEESEOJUN-creator/ai-news/actions/workflows/daily-news.yml) · [최신 보고서](2026/12/2026-12-31.md)
 
-## 2026-12-30 · 백엔드와 AI 업무 자동화
+## 2026-12-31 · 백엔드와 AI 업무 자동화
 
-한국시간 14:26 기준 · 최근 48시간 · 6건 선정 · 출처 17/17곳 확인
+한국시간 09:13 기준 · 최근 48시간 · 6건 선정 · 출처 17/17곳 확인
 
 ## 오늘의 AI 뉴스
 
-### 1. [AWS, 무인 코딩 에이전트에 개별 인증을 적용하는 방법 공개](<https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/>)
+### 1. [아마존 SageMaker AI 추론 권장 사항이 HyperPod 클러스터에서 사용 가능해졌습니다](<https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/>)
 
-**AWS ML** · 12월 30일
+**AWS ML** · 12월 31일
 
-AWS는 에이전트마다 OAuth 2.0 클라이언트 자격 증명을 부여하고, 짧은 시간만 유효한 토큰으로 모델에 접근하는 구조를 소개했다. 특정 에이전트의 신규 토큰 발급을 막아도 이미 발급된 토큰은 만료 전까지 유효할 수 있다.
+아마존은 SageMaker AI 추론 권장 사항 작업을 HyperPod 클러스터에서 실행할 수 있게 하여, 사용자가 추가한 노드에서 트래픽을 벤치마크하고 순위가 매겨진 배포 준비 상태의 쿠버네티스 매니페스트를 반환합니다.
 
-**실무 적용 아이디어**  테스트 환경에서 토큰 발급을 중단한 후 신규 발급과 기존 토큰 사용이 각각 언제 차단되는지 기록한다.
+**실무 적용 아이디어**  기존 SageMaker 클러스터에 새로운 노드를 추가한 후, 해당 노드에서 실제 트래픽을 기준으로 여러 추론 구성을 벤치마크하고 반환된 쿠버네티스 매니페스트를 확인하는 실험을 진행할 수 있습니다.
 
-### 2. [아스테로모프, 연구 맥락에 따라 논문 순위를 바꾸는 아스테로랭크 개발](<https://www.aitimes.com/news/articleView.html?idxno=218977>)
+### 2. [센펙스가 아마존 베드락 에이전트코어 기반 물류 MCP 서버 구축](<https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/>)
 
-**AI타임스** · 12월 29일
+**AWS ML** · 12월 31일
 
-아스테로랭크는 검색어에 연구 목적과 실험 조건을 더해 후보 논문의 순서를 다시 매긴다. 같은 검색어라도 조사 의도에 따라 다른 문헌을 먼저 보여주는 방식이다.
+센펙스는 미국과 캐나다의ラスト마일 배송 플랫폼에서 에이전트 코어 기반의 자기 서비스 물류 에이전트를 구축하여, 지시자가 평문으로 실시간 운영 데이터를 조회하고 운전자 성과 보고서를 자동으로 생성하는 문제를 해결했습니다.
 
-**실무 적용 아이디어**  같은 질문 10개에 연구 목적을 넣은 경우와 뺀 경우를 비교한다. 상위 3개 결과에 정답 문서가 포함된 횟수를 기록한다.
+**실무 적용 아이디어**  백엔드 환경에서 특정 데이터베이스의 실시간 로그를 입력받아 자연어 질의로 요약된 통계 결과를 출력하는 간단한 API 엔드포인트를 구현하고, 응답 시간을 60초 이내로 유지되는지 확인한다.
 
-### 3. [GitHub 인터뷰 · AI 에이전트를 설계할 때 무엇이 잘못될 수 있을까?](<https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/>)
+### 3. [채널코퍼레이션, 상담 경험 기반 AI 비서 '모모' 출시](<https://www.aitimes.com/news/articleView.html?idxno=219031>)
 
-**GitHub Blog** · 12월 30일
+**AI타임스** · 12월 30일
 
-bcrypt 공동 개발자 닐스 프로보스가 AI 에이전트의 안전과 시스템이 예상과 다르게 작동할 가능성을 미리 생각하는 습관에 관해 이야기했다.
+채널코퍼레이션은 채널톡의 25만 개 고객사 상담 데이터를 활용해 예약 변경과 환불 처리 등 후속 업무에 특화된 개인용 AI 에이전트 '모모'를 내년 1월 출시한다. 기업용 AI '알프'와 에이전트 간 통신을 통해 신원과 권한을 확인하고 별도 통화 없이 업무 처리를 가능하게 하여 대기 시간과 응대 비용을 절감한다.
 
-**실무 적용 아이디어**  문서 요약 에이전트의 도구 목록에서 읽기와 쓰기 권한을 구분한다. 읽기 전용 계정으로 실행해도 완료되는 작업의 비율을 확인한다.
+**실무 적용 아이디어**  OAuth client credentials 방식을 사용해 채널코퍼레이션의 알프 API에 접근한 뒤, 모모의 에이전트 ID와 승인 권한을 검증하여 예약 변경 요청을 처리하는 백엔드 실험을 진행할 수 있다.
 
-### 4. [구글이 돌아본 2026년 주요 발표 60건](<https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/>)
+### 4. [텐센트, 클로드 코드와 코덱스 구조를 로봇 제어에 적용](<https://www.aitimes.com/news/articleView.html?idxno=219027>)
 
-**Google AI** · 12월 30일
+**AI타임스** · 12월 30일
 
-구글이 Gemma 4 공개 모델과 기업용 에이전트 개발 도구 등 올해 발표한 제품과 기술을 월별로 정리했다. AI 인프라 분야에서는 학습용 TPU 8t와 추론용 TPU 8i를 구분해 소개했다.
+텐센트는 앤트로픽의 클로드 코드와 오픈AI의 코덱스 등 기존 AI 코딩 에이전트의 추론과 계획 능력을 물리 세계로 확장하기 위해 '하이파' 프레임워크를 개발했다. 이 기술은 별도의 지능을 개발하지 않고 기존 에이전트의 구조를 로봇 제어에 적용하여 디지털 작업 능력을 물리적 작업으로 넓히는 것을 목표로 한다.
 
-**실무 적용 아이디어**  모델을 직접 운영하는 방식과 외부 API를 사용하는 방식으로 같은 요약 과제를 설계한다. 월간 요청량에 따른 예상 비용과 원문이 전송되는 위치를 비교한다.
+**실무 적용 아이디어**  클라이언트 자격 증명을 사용한 API 호출 시, AI 에이전트가 받은 명령을 분석하여 로봇 제어 프레임워크에 전달하는 간단한 백엔드 실험을 설계한다. 입력으로 에이전트의 작업 로그를 주고, 출력으로 프레임워크가 처리한 상태 변경 사항을 확인한다.
 
-### 5. [GitHub가 내부 DNS 장애의 원인을 찾기 쉽게 만든 방법](<https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/>)
+### 5. [GitHub 블로그 독자들이 2026년에 주목한 에이전트 코딩과 자동화 기술](<https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/>)
 
-**GitHub Blog** · 12월 29일
+**GitHub Blog** · 12월 31일
 
-GitHub는 도메인을 IP 주소로 바꾸는 DNS 조회가 실패할 때 여러 구성 요소에서 비슷한 증상이 나타나 원인 파악이 어려웠다고 설명했다. 이를 개선하기 위해 DNS 처리 구조를 단순화했다.
+GitHub 블로그 독자들이 2026년 에이전트 기반 코딩과 반복 업무 자동화를 위해 가장 많이 참고한 게시물을 정리한 글이 발표되었다.
 
-**실무 적용 아이디어**  로컬 테스트에서 이름 조회 실패와 모델 API 응답 지연을 각각 재현한다. 요청 기록만으로 두 원인을 구분할 수 있는지 확인한다.
+**실무 적용 아이디어**  GitHub 블로그의 해당 게시물 링크를 입력받아 에이전트와 자동화 관련 기술 동향을 확인하고, 본인이 개발 중인 백엔드 서비스에서 Git 워크플로우를 자동화할 수 있는 구체적인 방법을 하나씩 검토해 본다.
 
-### 6. [1,200개 넘는 에이전트 중 하나를 고르는 3단계 라우팅](<https://arxiv.org/abs/2612.45484>)
+### 6. [ORPilot 0.2, 실행 가능한 검증과 RAG로 모델링 신뢰도 향상](<https://arxiv.org/abs/2612.45556>)
 
 **arXiv · 공개 논문** · 12월 30일
 
-연구진은 AWS 지원 업무 데이터에서 의미 검색으로 후보를 추리고, 관련성 순으로 다시 정렬한 뒤 LLM이 최종 선택하도록 했다. 이 실험에서 Haiku 4.5의 선택 성능은 Opus 4.8과 비슷했고 모델 비용은 약 10%였다고 보고했다.
+ORPilot 0.2는 산업 최적화 모델링에서 발생할 오류를 줄이기 위해, 해답 검증 후 불일치 시 코드 재생성 및 중간 표현 생성 시 유사 사례 참조를 도입했습니다. 실험 결과 IndustryOR, NL4OPT, NLP4LP 벤치마크에서 해답 정확도와 중간 표현 생성 정확도가 개선되었으나 실행 시간과 토큰 비용이 증가했습니다.
 
-**실무 적용 아이디어**  가상 도구 20개와 질문 30개로 시작한다. 모든 도구를 모델에 전달할 때와 후보 3개만 전달할 때의 선택 정확도, 입력 토큰 수, 응답 시간을 비교한다.
+**실무 적용 아이디어**  NL4OPT 벤치마크의 일부 문제를 입력받아 ORPilot 0.2가 생성한 모델링 코드를 실행하여 목적함수 값이 일치하는지 검증하고, 실패 시 RAG를 통해 유사 사례를 참조하여 재생성된 코드를 비교해 정확도 변화와 실행 시간 증가분을 기록한다.
 
 ## 오늘의 실무 스킬 · 자동화 작업의 중복 실행 막기
 
-무인 에이전트가 같은 요청을 재시도하는 상황을 가정한 실습 · [참고 프로젝트](https://github.com/testcontainers/testcontainers-java)
+뉴스 2번과 연결한 실습 · [참고 프로젝트](https://github.com/testcontainers/testcontainers-java)
 
 1. **실습**  가상 신청서에 요청 ID를 붙이고 같은 ID로 등록 API를 두 번 동시에 호출한다. DB에 고유 제약을 걸기 전후를 비교한다.
 2. **포트폴리오에 남길 것**  요청 수와 실제 저장 건수, 중복 요청의 응답 코드를 표로 남긴다.
@@ -76,36 +76,37 @@ DB 트랜잭션의 범위와 외부 호출의 경계를 나눠 설명하고, 발
 
 공식 GitHub 릴리스 20/20곳 확인 · 최근 7일 이내 업데이트와 활용 팁을 구분했습니다.
 
-### 개발 도구 · [n8n](<https://github.com/n8n-io/n8n>)
+### 개발 도구 · [Ollama](<https://github.com/ollama/ollama>)
 
-여러 서비스의 작업을 순서대로 연결해 반복 업무를 자동화한다.
+로컬에서 언어 모델을 내려받아 실행하고 API로 호출한다.
 
-**활용 예시**  새 RSS 글이 올라오면 주소로 중복을 걸러 제목과 링크만 시트에 쌓아 보세요.
+**활용 예시**  같은 문서를 크기가 다른 두 모델로 요약해 응답 시간과 빠진 정보를 비교해 보세요.
 
-**최근 릴리스**  [n8n 1.123.113](<https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113>) · 12월 29일
+**최근 릴리스**  [v0.40.26](<https://github.com/ollama/ollama/releases/tag/v0.40.26>) · 12월 25일
 
-n8n 1.x에서 axios, undici, vue-i18n 등 의존 라이브러리를 업데이트했다.
+Ollama v0.40.26 릴리스는 Muse Glimmer 1.0 및 1.5 모델을 사용한 도구 호출의 안정성을 높이고, MLX 런너를 사용하는 Claude Code 환경에서 프롬프트 캐시를 유지하여 응답 속도를 개선했습니다. 또한 OpenAI 호환 Responses API를 통한 긴 응답 스트리밍 속도를 높이고, 빈 인수가 있는 이전 도구 호출 시 오류 발생 문제를 해결했습니다.
 
-### 플러그인·MCP · [GitHub MCP Server](<https://github.com/github/github-mcp-server>) · 활용 팁
+### 플러그인·MCP · [MCP Java SDK](<https://github.com/modelcontextprotocol/java-sdk>) · 활용 팁
 
-AI 도구가 GitHub의 이슈와 코드 변경 내용을 읽을 수 있도록 연결한다.
+Java로 AI에 연결할 도구와 클라이언트를 만든다.
 
-**활용 예시**  공개 예제 저장소에서 읽기 권한만 주고 PR 변경 사항과 테스트가 빠진 부분을 표로 정리해 보세요.
+**활용 예시**  가상 주문 조회 도구를 만들고 주문 번호가 없거나 형식이 틀릴 때의 응답을 정의해 보세요.
 
-### 구현 기술 · [llama.cpp](<https://github.com/ggml-org/llama.cpp>)
+### 구현 기술 · [LangGraph](<https://github.com/langchain-ai/langgraph>)
 
-GGUF 형식의 모델을 CPU나 GPU에서 실행하는 추론 엔진이다.
+작업 단계를 연결하고 중간 상태를 저장해 중단한 지점부터 이어갈 수 있다.
 
-**활용 예시**  같은 모델의 4비트와 8비트 버전으로 메모리 사용량과 초당 생성 토큰 수를 비교해 보세요.
+**활용 예시**  문서 요약 후 사람의 승인을 기다렸다가 승인된 문서만 저장하는 흐름을 만들어 보세요.
 
-**최근 릴리스**  [b13810](<https://github.com/ggml-org/llama.cpp/releases/tag/b13810>) · 12월 30일
+**최근 릴리스**  [langgraph-checkpoint-postgres==3.3.1](<https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1>) · 12월 29일
 
-MobileNetV5에서 채널별 합성곱(depthwise convolution)을 직접 계산하도록 구현을 변경했다.
+LangGraph 체크포인트 포스트그레스 3.3.1 릴리스는 델타 채널을 사용하는 스레드를 자동으로 정리하는 기능을 추가하여 리소스 관리 효율성을 높였습니다. 이 변경 사항은 공식 릴리스 노트에 명시된 내용이며, 구체적인 성능 수치나 추가 기능은 원문에 포함되어 있지 않습니다.
 
-> Qwen3.5 9B의 초안을 원문과 대조해 보완했습니다. 적용 아이디어와 실습은 제안이며, 실제 결과는 직접 측정해 기록하세요.
+> 뉴스와 릴리스는 공개 피드에 기반한 AI 요약입니다. 적용 아이디어와 실습은 제안이며, 실제 결과는 직접 측정해 기록하세요.
 
 ## 최근 발행일
 
+- [2026-12-31](2026/12/2026-12-31.md)
 - [2026-12-30](2026/12/2026-12-30.md)
 
 ## 수집과 발행
